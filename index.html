@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Planify</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <div>
+      <h1>Planify</h1>
+      <p class="subtitle">Organiza tus tareas con claridad.</p>
+    </div>
+
+    <div class="header-actions">
+      <button id="btnSyncApi" class="btn btn-secondary" type="button">Sincronizar API</button>
+      <button id="btnClearAll" class="btn btn-danger" type="button">Vaciar</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Nueva tarea</h2>
+
+    <form id="taskForm">
+      <input id="taskDesc" type="text" placeholder="Escribe una tarea..." required maxlength="120">
+      <textarea id="taskNote" placeholder="Nota (opcional): detalles, link, contexto..." maxlength="220"></textarea>
+
+      <div class="row">
+        <input id="taskDue" type="date">
+        <select id="taskPriority">
+          <option value="low">Baja</option>
+          <option value="med" selected>Media</option>
+          <option value="high">Alta</option>
+        </select>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Agregar tarea</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <input id="searchInput" type="text" placeholder="Buscar tarea (descripción o nota)...">
+
+    <div class="filters">
+      <button data-filter="all" type="button">Todas</button>
+      <button data-filter="dueToday" type="button">Vence hoy</button>
+      <button data-filter="upcoming" type="button">Próximas</button>
+      <button data-filter="overdue" type="button">Vencidas</button>
+      <button data-filter="high" type="button">Alta</button>
+      <button data-filter="med" type="button">Media</button>
+      <button data-filter="low" type="button">Baja</button>
+    </div>
+
+    <div class="stats">
+      <span id="statTotal">0 total</span>
+      <span id="statPending">0 pendientes</span>
+      <span id="statDone">0 completadas</span>
+    </div>
+
+    <ul id="taskList"></ul>
+    <div id="emptyState">No hay tareas</div>
+  </section>
+
+  <section class="card">
+    <div class="cal-header">
+      <h2 id="calTitle">Calendario</h2>
+      <div class="cal-nav">
+        <button id="btnPrevMonth" type="button">◀</button>
+        <button id="btnTodayMonth" type="button">Hoy</button>
+        <button id="btnNextMonth" type="button">▶</button>
+      </div>
+    </div>
+
+    <div id="calendar" class="calendar"></div>
+  </section>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
